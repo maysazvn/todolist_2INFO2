@@ -1,5 +1,6 @@
 <script setup>
   import { computed, ref } from 'vue'
+  import TaskItem from './components/TaskItem.vue'
 
   let novaTarefa = ref('')
   let filtro = ref('')
@@ -41,14 +42,9 @@
     <input type="text" v-model="novaTarefa">
     <button @click="adicionar">Adicionar</button>
     <ul>
-      <li
-        v-for="item in tarefasFiltradas"
-        :key="item.id"
-        @click="marcarConcluida(item.id)"
-        :class="{ concluida: item.status === 'concluida' }"
-      >
-        {{ item.desc }}
-      </li>
+      <TaskItem v-for="tarefa in tarefasFiltradas" :desc="tarefa.desc" :key="tarefa.id" :id="tarefa.id" @excluir="deletarTarefa">
+        
+      </TaskItem>
     </ul>
     <input type="text" placeholder="Filtrar Tarefa" v-model="filtro">
   </div>
